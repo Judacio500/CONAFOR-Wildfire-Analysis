@@ -1,0 +1,692 @@
+{
+  "versions": {
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0"
+  },
+  "labels": {
+    "0": "Agricultural activities",
+    "1": "Livestock activities",
+    "2": "Human-related causes",
+    "3": "Hunters",
+    "4": "Intentional",
+    "5": "Natural"
+  },
+  "features": [
+    "Longitud",
+    "Latitud",
+    "lli",
+    "Mes",
+    "Vegetación",
+    "Estado"
+  ],
+  "data": {
+    "rows": 56098,
+    "historical_rows": 50727,
+    "holdout_rows": 5371,
+    "random_train_rows": 35508,
+    "random_test_rows": 15219,
+    "year_counts": {
+      "2015": 3107,
+      "2016": 7075,
+      "2017": 7484,
+      "2018": 5815,
+      "2019": 6201,
+      "2020": 4890,
+      "2021": 5722,
+      "2022": 4686,
+      "2023": 5747,
+      "2024": 5371
+    },
+    "class_counts": {
+      "0": 16311,
+      "1": 6711,
+      "2": 11652,
+      "3": 1865,
+      "4": 18431,
+      "5": 1128
+    }
+  },
+  "random_historical_test": {
+    "random_forest": {
+      "accuracy": 0.5714567317169328,
+      "macro_f1": 0.5523303326110396,
+      "classification_report": {
+        "Agricultural activities": {
+          "precision": 0.5643829962855964,
+          "recall": 0.6146067415730337,
+          "f1-score": 0.5884251290877797,
+          "support": 4450.0
+        },
+        "Livestock activities": {
+          "precision": 0.5838574423480084,
+          "recall": 0.327262044653349,
+          "f1-score": 0.4194277108433735,
+          "support": 1702.0
+        },
+        "Human-related causes": {
+          "precision": 0.5440320232896652,
+          "recall": 0.4583077866339669,
+          "f1-score": 0.49750415973377704,
+          "support": 3262.0
+        },
+        "Hunters": {
+          "precision": 0.7817460317460317,
+          "recall": 0.3900990099009901,
+          "f1-score": 0.5204755614266843,
+          "support": 505.0
+        },
+        "Intentional": {
+          "precision": 0.5708326648483876,
+          "recall": 0.7097546379413525,
+          "f1-score": 0.6327583140672239,
+          "support": 5013.0
+        },
+        "Natural": {
+          "precision": 0.8333333333333334,
+          "recall": 0.5400696864111498,
+          "f1-score": 0.6553911205073996,
+          "support": 287.0
+        },
+        "accuracy": 0.5714567317169328,
+        "macro avg": {
+          "precision": 0.6463640819751705,
+          "recall": 0.506683317852307,
+          "f1-score": 0.5523303326110396,
+          "support": 15219.0
+        },
+        "weighted avg": {
+          "precision": 0.5766078403246916,
+          "recall": 0.5714567317169328,
+          "f1-score": 0.5636488071405948,
+          "support": 15219.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          2735,
+          112,
+          593,
+          19,
+          985,
+          6
+        ],
+        [
+          325,
+          557,
+          136,
+          15,
+          665,
+          4
+        ],
+        [
+          762,
+          70,
+          1495,
+          14,
+          907,
+          14
+        ],
+        [
+          151,
+          22,
+          41,
+          197,
+          93,
+          1
+        ],
+        [
+          824,
+          187,
+          432,
+          6,
+          3558,
+          6
+        ],
+        [
+          49,
+          6,
+          51,
+          1,
+          25,
+          155
+        ]
+      ],
+      "samples": 15219
+    },
+    "majority_baseline": {
+      "accuracy": 0.32939089296274393,
+      "macro_f1": 0.08259193357058126,
+      "classification_report": {
+        "Agricultural activities": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4450.0
+        },
+        "Livestock activities": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1702.0
+        },
+        "Human-related causes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 3262.0
+        },
+        "Hunters": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 505.0
+        },
+        "Intentional": {
+          "precision": 0.32939089296274393,
+          "recall": 1.0,
+          "f1-score": 0.49555160142348753,
+          "support": 5013.0
+        },
+        "Natural": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 287.0
+        },
+        "accuracy": 0.32939089296274393,
+        "macro avg": {
+          "precision": 0.05489848216045732,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.08259193357058126,
+          "support": 15219.0
+        },
+        "weighted avg": {
+          "precision": 0.10849836036679383,
+          "recall": 0.32939089296274393,
+          "f1-score": 0.16323018450200033,
+          "support": 15219.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          4450,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1702,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3262,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          505,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5013,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          287,
+          0
+        ]
+      ],
+      "samples": 15219
+    }
+  },
+  "2024_original_training_split": {
+    "random_forest": {
+      "accuracy": 0.4833364364177993,
+      "macro_f1": 0.48956408240193533,
+      "classification_report": {
+        "Agricultural activities": {
+          "precision": 0.5024660912453761,
+          "recall": 0.5711282410651717,
+          "f1-score": 0.5346015086913742,
+          "support": 1427.0
+        },
+        "Livestock activities": {
+          "precision": 0.5340314136125655,
+          "recall": 0.19521531100478468,
+          "f1-score": 0.2859145059565522,
+          "support": 1045.0
+        },
+        "Human-related causes": {
+          "precision": 0.3573200992555831,
+          "recall": 0.40336134453781514,
+          "f1-score": 0.37894736842105264,
+          "support": 714.0
+        },
+        "Hunters": {
+          "precision": 0.8272727272727273,
+          "recall": 0.455,
+          "f1-score": 0.5870967741935483,
+          "support": 200.0
+        },
+        "Intentional": {
+          "precision": 0.4793319415448852,
+          "recall": 0.6112886048988285,
+          "f1-score": 0.5373274046337467,
+          "support": 1878.0
+        },
+        "Natural": {
+          "precision": 0.8928571428571429,
+          "recall": 0.4672897196261682,
+          "f1-score": 0.6134969325153374,
+          "support": 107.0
+        },
+        "accuracy": 0.4833364364177993,
+        "macro avg": {
+          "precision": 0.59887990263138,
+          "recall": 0.450547203522128,
+          "f1-score": 0.48956408240193533,
+          "support": 5371.0
+        },
+        "weighted avg": {
+          "precision": 0.5010955383098721,
+          "recall": 0.4833364364177993,
+          "f1-score": 0.4700036911561808,
+          "support": 5371.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          815,
+          54,
+          223,
+          12,
+          320,
+          3
+        ],
+        [
+          128,
+          204,
+          25,
+          3,
+          684,
+          1
+        ],
+        [
+          226,
+          14,
+          288,
+          2,
+          183,
+          1
+        ],
+        [
+          33,
+          14,
+          7,
+          91,
+          54,
+          1
+        ],
+        [
+          390,
+          91,
+          248,
+          1,
+          1148,
+          0
+        ],
+        [
+          30,
+          5,
+          15,
+          1,
+          6,
+          50
+        ]
+      ],
+      "samples": 5371
+    },
+    "majority_baseline": {
+      "accuracy": 0.3496555576242785,
+      "macro_f1": 0.08635673886053248,
+      "classification_report": {
+        "Agricultural activities": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1427.0
+        },
+        "Livestock activities": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1045.0
+        },
+        "Human-related causes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 714.0
+        },
+        "Hunters": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 200.0
+        },
+        "Intentional": {
+          "precision": 0.3496555576242785,
+          "recall": 1.0,
+          "f1-score": 0.5181404331631949,
+          "support": 1878.0
+        },
+        "Natural": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 107.0
+        },
+        "accuracy": 0.3496555576242785,
+        "macro avg": {
+          "precision": 0.05827592627071309,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.08635673886053248,
+          "support": 5371.0
+        },
+        "weighted avg": {
+          "precision": 0.12225900897754516,
+          "recall": 0.3496555576242785,
+          "f1-score": 0.18117068208536213,
+          "support": 5371.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1427,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1045,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          714,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          200,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1878,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          107,
+          0
+        ]
+      ],
+      "samples": 5371
+    }
+  },
+  "2024_full_historical_training": {
+    "random_forest": {
+      "accuracy": 0.4818469558741389,
+      "macro_f1": 0.47680913217066295,
+      "classification_report": {
+        "Agricultural activities": {
+          "precision": 0.5069823922282939,
+          "recall": 0.5851436580238262,
+          "f1-score": 0.5432661027976577,
+          "support": 1427.0
+        },
+        "Livestock activities": {
+          "precision": 0.5067750677506775,
+          "recall": 0.17894736842105263,
+          "f1-score": 0.26449787835926447,
+          "support": 1045.0
+        },
+        "Human-related causes": {
+          "precision": 0.36607142857142855,
+          "recall": 0.4019607843137255,
+          "f1-score": 0.38317757009345793,
+          "support": 714.0
+        },
+        "Hunters": {
+          "precision": 0.8108108108108109,
+          "recall": 0.45,
+          "f1-score": 0.5787781350482315,
+          "support": 200.0
+        },
+        "Intentional": {
+          "precision": 0.47530095475300954,
+          "recall": 0.6096911608093717,
+          "f1-score": 0.5341730814089106,
+          "support": 1878.0
+        },
+        "Natural": {
+          "precision": 0.8627450980392157,
+          "recall": 0.411214953271028,
+          "f1-score": 0.5569620253164557,
+          "support": 107.0
+        },
+        "accuracy": 0.4818469558741389,
+        "macro avg": {
+          "precision": 0.5881142920255726,
+          "recall": 0.4394929874731673,
+          "f1-score": 0.47680913217066295,
+          "support": 5371.0
+        },
+        "weighted avg": {
+          "precision": 0.4955334016361467,
+          "recall": 0.4818469558741389,
+          "f1-score": 0.4661622430141238,
+          "support": 5371.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          835,
+          54,
+          194,
+          13,
+          328,
+          3
+        ],
+        [
+          127,
+          187,
+          29,
+          3,
+          698,
+          1
+        ],
+        [
+          230,
+          16,
+          287,
+          2,
+          178,
+          1
+        ],
+        [
+          35,
+          13,
+          5,
+          90,
+          56,
+          1
+        ],
+        [
+          393,
+          94,
+          243,
+          2,
+          1145,
+          1
+        ],
+        [
+          27,
+          5,
+          26,
+          1,
+          4,
+          44
+        ]
+      ],
+      "samples": 5371
+    },
+    "majority_baseline": {
+      "accuracy": 0.3496555576242785,
+      "macro_f1": 0.08635673886053248,
+      "classification_report": {
+        "Agricultural activities": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1427.0
+        },
+        "Livestock activities": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1045.0
+        },
+        "Human-related causes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 714.0
+        },
+        "Hunters": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 200.0
+        },
+        "Intentional": {
+          "precision": 0.3496555576242785,
+          "recall": 1.0,
+          "f1-score": 0.5181404331631949,
+          "support": 1878.0
+        },
+        "Natural": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 107.0
+        },
+        "accuracy": 0.3496555576242785,
+        "macro avg": {
+          "precision": 0.05827592627071309,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.08635673886053248,
+          "support": 5371.0
+        },
+        "weighted avg": {
+          "precision": 0.12225900897754516,
+          "recall": 0.3496555576242785,
+          "f1-score": 0.18117068208536213,
+          "support": 5371.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1427,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1045,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          714,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          200,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1878,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          107,
+          0
+        ]
+      ],
+      "samples": 5371
+    }
+  }
+}

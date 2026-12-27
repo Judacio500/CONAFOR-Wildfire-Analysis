@@ -36,6 +36,14 @@ python -m unittest discover -s tests -v
 
 The evaluation uses the original Random Forest specification (100 trees, maximum depth 13, minimum split size 10) and six input features: latitude, longitude, their product, month, vegetation code and state code. It also reports a majority-class baseline.
 
+## Resampling decision: why SMOTE was removed
+
+Reviewing the [original reference notebook](https://github.com/Valamca/Fires_Mexico_2015-2023/blob/main/Incendios_forestales.ipynb) exposed a consequential ordering issue. It scaled the full dataset, applied `SMOTE.fit_resample` to records with known causes, and only then created the train/test split. As a result, the test set came from a synthetic, nearly balanced population; synthetic examples were also generated before the split, so information from observations could influence both sides. The reported test score therefore did not estimate performance on an untouched sample with the observed class distribution.
+
+For the reproducible evaluation here, we removed SMOTE and split the original observations before fitting the classifier. The test records retain their observed cause frequencies. We report both accuracy and macro F1, and compare against a majority-class baseline; the separate 2024 evaluation tests transfer to a later year. This makes the limits visible instead of treating a balanced synthetic test set as representative of real incident records.
+
+This is a choice about the evaluation question, not a claim that SMOTE is inherently invalid. If resampling is useful for training, it belongs inside the training partition only; validation and test data should remain real observations at their observed prevalence. For this study, preserving that prevalence was more important than balancing the classes before evaluation.
+
 ## Results
 
 Recomputed from the recovered dataset with scikit-learn 1.8.0, pandas 2.2.3 and NumPy 2.3.5.
